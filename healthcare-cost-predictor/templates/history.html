@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  integrity="sha512-papoy6rY1kQ+..."
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+  />
+
+  <meta charset="UTF-8">
+  <title>Prediction History</title>
+  <style>
+body {
+  background-image: url("https://img.freepik.com/premium-photo/top-view-stethoscope-color-background-with-empty-copy-space-flat-design-health-medical-concept_176697-3326.jpg");  /* update path to your image */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+#contextMenu {
+    display: none;
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    z-index: 1000;
+}
+#contextMenu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+#contextMenu ul li {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+#contextMenu ul li:hover {
+    background: #eee;
+}
+
+
+    
+  #downloadHistory, #deleteHistory {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.3em;
+  }
+  #downloadHistory:hover, #deleteHistory:hover {
+    color: #007BFF;
+  }
+
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #3498db;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #2980b9;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .back-btn:hover {
+      background-color: #1c6ca7;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Prediction History</h2>
+  <div style="margin-bottom: 10px;">
+    <button id="downloadHistory" title="Download History" style="margin-right: 10px;">
+        <i class="fas fa-download"></i>
+      </button>
+    <button id="deleteHistory" title="Delete History">
+      <i class="fas fa-trash-alt"></i>
+    </button>
+  </div>
+  
+
+  {% if predictions %}
+  <table>
+    <thead>
+      <tr>
+        <th>Timestamp</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+       
+        <th>BMI</th>
+        <th>BMI Category</th>
+        <th>Smoker</th>
+        <th>Disease</th>
+        <th>Region</th>
+        <th>Predicted Cost (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in predictions %}
+      <tr>
+        <td>{{ item.timestamp }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.age }}</td>
+        <td>{{ item.gender }}</td>
+        
+        <td>{{ item.bmi }}</td>
+        <td>{{ item.bmi_category }}</td>
+        <td>{{ item.smoker }}</td>
+        <td>{{ item.disease if item.disease else 'None' }}</td>
+        <td>{{ item.region if item.region else 'N/A' }}</td>
+        <td>₹{{ item.predicted_cost_inr }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p style="text-align:center;">No predictions found.</p>
+  {% endif %}
+
+  <div style="text-align:center;">
+    <a href="/" class="back-btn">Back to Home</a>
+    <a href="/form" class="back-btn">Back to Main Form</a>
+  </div>
+  
+  <script>
+    
+  document.getElementById("downloadHistory").addEventListener("click", function () {
+    fetch("/download_history")
+      .then(response => {
+        if (!response.ok) {
+          alert("No prediction history to download.");
+          return;
+        }
+        return response.blob();
+      })
+      .then(blob => {
+        if (!blob) return;
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "prediction_history.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      })
+      .catch(error => {
+        console.error("Download error:", error);
+        alert("Error downloading history.");
+      });
+  });
+
+  
+    document.getElementById("deleteHistory").addEventListener("click", function() {
+      if (confirm("Are you sure you want to delete all prediction history?")) {
+        fetch("/delete_history", { method: "POST" })
+          .then(response => {
+            if (response.ok) {
+              alert("History deleted successfully.");
+              location.reload();
+            } else {
+              alert("Failed to delete history.");
+            }
+          })
+          .catch(error => console.error("Delete error:", error));
+      }
+    });
+  </script>
+  
+
+</body>
+</html>

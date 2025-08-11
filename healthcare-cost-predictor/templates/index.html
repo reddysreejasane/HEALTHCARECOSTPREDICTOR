@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HEALTHCARE COST PREDICTOR</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    .hero {
+      background-image: url('https://d2jx2rerrg6sh3.cloudfront.net/images/news/ImageForNews_735641_16735286404943588.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      color:white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      flex-direction: column;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      margin: 10px;
+      border: none;
+      text-decoration: none;
+      font-size: 1rem;
+      border-radius: 5px;
+      transition: 0.3s;
+      background-color: #28a745;
+      color: white;
+    }
+
+    .btn:hover {
+      background-color: #218838;
+    }
+
+    /* Navigation styling */
+    nav {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 3;
+    }
+
+    .nav-button {
+      background-color: rgba(0, 0, 0, 0.7);
+      color:white;
+      border: none;
+      font-size: 24px;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      margin-top: 10px;
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .nav-links a {
+      color:white;
+      text-decoration: none;
+      padding: 8px 0;
+      font-size: 16px;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+    
+  </style>
+</head>
+<body>
+  <nav>
+    <button class="nav-button" onclick="toggleNav()">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="/profile">PROFILE</a>
+      <a href="/about">ABOUT</a>
+    <a href="/signup">SIGNUP</a>
+      <a href="/login">LOGIN</a>
+      <a href="/compare_costs">COMPARE COST</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="content">
+      <h1>HEALTHCARE COST PREDICTOR</h1>
+      <p>Predict health care expenses quickly and accurately.</p>
+      <div class="buttons">
+        <a href="/login" class="btn">LAUNCH PREDICTOR</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleNav() {
+      var nav = document.getElementById("navLinks");
+      nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>

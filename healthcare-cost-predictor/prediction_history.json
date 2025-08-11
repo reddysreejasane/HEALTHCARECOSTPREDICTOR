@@ -1,0 +1,26 @@
+[
+  {
+    "timestamp": "2025-08-10 19:58:49",
+    "name": "sreeja",
+    "age": 20,
+    "gender": "female",
+    "bmi": 24.22,
+    "bmi_category": "Normal weight",
+    "smoker": "no",
+    "region": "southeast",
+    "disease": "none",
+    "predicted_cost_inr": 467007.8
+  },
+  {
+    "timestamp": "2025-08-10 20:00:52",
+    "name": "sreeja",
+    "age": 22,
+    "gender": "female",
+    "bmi": 31.14,
+    "bmi_category": "Obese",
+    "smoker": "yes",
+    "region": "southeast",
+    "disease": "none",
+    "predicted_cost_inr": 736558.6
+  }
+]
